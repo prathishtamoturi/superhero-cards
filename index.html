@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Superhero Power Cards</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>My Superhero Power Cards</h1>
+<p>Click the button to create superhero objects using JavaScript classes.</p>
+
+<button onclick="showHeroes()">Show Superheroes</button>
+
+<div class="card-container" id="heroCards"></div>
+
+<script>
+class Superhero {
+constructor(name,power,mission){
+this.name=name;
+this.power=power;
+this.mission=mission;
+}
+describeHero(){
+return "<div class='hero-card'>"+
+"<p class='hero-name'>"+this.name+"</p>"+
+"<p class='hero-power'>Power: "+this.power+"</p>"+
+"<p class='hero-mission'>Mission: "+this.mission+"</p>"+
+"</div>";
+}
+}
+
+function showHeroes(){
+let hero1=new Superhero("Captain america","Super strength and shield combat","Defend people and fight for justice.");
+let hero2=new Superhero("black widow","Expert combat and espionage","Protect the world using her combat and spy skills.");
+let hero3=new Superhero("doctor strange","Mystic arts and magic","Protect the world from magical threats.");
+let hero4=new Superhero("scarlet witch","Chaos magic","Use her powerful magic to protect others.");
+
+document.getElementById("heroCards").innerHTML=
+hero1.describeHero()+
+hero2.describeHero()+
+hero3.describeHero()+
+hero4.describeHero();
+}
+</script>
+</body>
+</html>
